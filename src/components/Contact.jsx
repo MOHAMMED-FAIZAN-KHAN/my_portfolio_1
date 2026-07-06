@@ -53,14 +53,24 @@ const Contact = () => {
       return;
     }
 
-    emailjs
-      .send(serviceId, templateId, {
-        from_name: form.name,
-        to_name: "Mohammed Faizan Khan",
-        from_email: form.email,
-        to_email: contactEmail,
-        message: form.message,
-      }, publicKey)
+    const templateParams = {
+      from_name: form.name,
+      name: form.name,
+      user_name: form.name,
+      sender_name: form.name,
+      from_email: form.email,
+      email: form.email,
+      user_email: form.email,
+      sender_email: form.email,
+      reply_to: form.email,
+      to_name: "Mohammed Faizan Khan",
+      to_email: contactEmail,
+      message: form.message,
+      text: form.message,
+      subject: `Portfolio contact from ${form.name}`,
+    };
+
+    emailjs.send(serviceId, templateId, templateParams, publicKey)
       .then(
         () => {
           setLoading(false);
