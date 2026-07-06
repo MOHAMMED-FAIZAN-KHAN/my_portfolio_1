@@ -38,43 +38,43 @@ const Contact = () => {
 
   // Sends the form data through EmailJS.
   const handleSubmit = (e) => {
-    // Prevents the browser from refreshing the page after submit.
     e.preventDefault();
     setLoading(true);
 
+    const serviceId = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setLoading(false);
+      alert(
+        "EmailJS is not configured correctly. Check your .env file and restart the dev server."
+      );
+      return;
+    }
+
     emailjs
-      .send(
-        // These values must be added in a .env file.
-        // Example names: VITE_APP_EMAILJS_SERVICE_ID, VITE_APP_EMAILJS_TEMPLATE_ID, VITE_APP_EMAILJS_PUBLIC_KEY.
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          // Change these two lines to your name and email address.
-          to_name: "Mohammed Faizan Khan",
-          from_email: form.email,
-          to_email: contactEmail,
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
+      .send(serviceId, templateId, {
+        from_name: form.name,
+        to_name: "Mohammed Faizan Khan",
+        from_email: form.email,
+        to_email: contactEmail,
+        message: form.message,
+      }, publicKey)
       .then(
         () => {
           setLoading(false);
           alert("Thank you. I will get back to you as soon as possible.");
-
-          // Clear the form after a successful message.
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
+          setForm({ name: "", email: "", message: "" });
         },
         (error) => {
           setLoading(false);
-          console.error(error);
+          console.error("EmailJS send error:", error);
 
-          alert("Ahh, something went wrong. Please try again.");
+          const details = error?.text || error?.message || JSON.stringify(error);
+          alert(
+            `Email sending failed. Check config and console for details.\n${details}`
+          );
         }
       );
   };
