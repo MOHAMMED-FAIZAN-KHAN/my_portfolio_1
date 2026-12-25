@@ -43,25 +43,6 @@ export const fadeIn = (direction, type, delay, duration) => {
 };
 
 // Makes an element grow from small to normal size while fading in.
-export const zoomIn = (delay, duration) => {
-  return {
-    hidden: {
-      scale: 0,
-      opacity: 0,
-    },
-    show: {
-      scale: 1,
-      opacity: 1,
-      transition: {
-        type: "tween",
-        delay: delay,
-        duration: duration,
-        ease: "easeOut",
-      },
-    },
-  };
-};
-
 // Slides a whole section in from the chosen side.
 export const slideIn = (direction, type, delay, duration) => {
   return {

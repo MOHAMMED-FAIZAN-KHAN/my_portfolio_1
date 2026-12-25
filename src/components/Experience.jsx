@@ -29,6 +29,8 @@ const ExperienceCard = ({ experience }) => {
           <img
             src={experience.icon}
             alt={experience.company_name}
+            loading='lazy'
+            decoding='async'
             className={experience.iconClassName || 'w-[60%] h-[60%] object-contain'}
           />
         </div>

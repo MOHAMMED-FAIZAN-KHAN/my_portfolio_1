@@ -2,6 +2,7 @@ import { useState, useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import * as random from "maath/random/dist/maath-random.esm";
+import useNearViewport from "../../utils/useNearViewport";
 
 // Stars creates the moving star field behind the Contact section.
 const Stars = (props) => {
@@ -37,17 +38,21 @@ const Stars = (props) => {
 
 // StarsCanvas places the star field behind other content.
 const StarsCanvas = () => {
+  const canvasContainerRef = useRef(null);
+  const shouldLoadCanvas = useNearViewport(canvasContainerRef);
+
   return (
     // z-[-1] pushes the stars behind the contact form.
-    <div className='w-full h-auto absolute inset-0 z-[-1]'>
-      <Canvas camera={{ position: [0, 0, 1] }}>
-        <Suspense fallback={null}>
-          <Stars />
-        </Suspense>
+    <div ref={canvasContainerRef} className='w-full h-auto absolute inset-0 z-[-1]'>
+      {shouldLoadCanvas && (
+        <Canvas camera={{ position: [0, 0, 1] }}>
+          <Suspense fallback={null}>
+            <Stars />
+          </Suspense>
 
-        {/* Load canvas assets early. */}
-        <Preload all />
-      </Canvas>
+          <Preload all />
+        </Canvas>
+      )}
     </div>
   );
 };

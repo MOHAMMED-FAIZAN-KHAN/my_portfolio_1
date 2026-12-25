@@ -1,9 +1,13 @@
-import React from "react";
-import { BallCanvas } from "./canvas";
+import React, { lazy, Suspense, useRef } from "react";
+import useNearViewport from "../utils/useNearViewport";
+
+const BallCanvas = lazy(() => import("./canvas/Ball"));
 
 const SkillCard = ({ technology }) => {
   // Extract score from technology object (defaults to 75 if not provided)
   const score = technology.score || 75;
+  const canvasContainerRef = useRef(null);
+  const shouldLoadCanvas = useNearViewport(canvasContainerRef);
 
   return (
     <div className="skill-card-wrapper">
@@ -105,8 +109,16 @@ const SkillCard = ({ technology }) => {
       `}</style>
 
       <div className="skill-card">
-        <div className="skill-ball-container">
-          <BallCanvas icon={technology.icon} name={technology.name} score={score} />
+        <div ref={canvasContainerRef} className="skill-ball-container">
+          {shouldLoadCanvas && (
+            <Suspense fallback={null}>
+              <BallCanvas
+                icon={technology.icon}
+                name={technology.name}
+                score={score}
+              />
+            </Suspense>
+          )}
         </div>
         <div className="skill-name">{technology.name}</div>
         <div className="skill-score">Proficiency: {score}%</div>

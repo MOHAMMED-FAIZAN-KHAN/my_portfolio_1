@@ -1,11 +1,13 @@
-import React, { useRef, useState } from "react";
+import React, { lazy, Suspense, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
+import useNearViewport from "../utils/useNearViewport";
+
+const EarthCanvas = lazy(() => import("./canvas/Earth"));
 
 // Contact contains the message form and the 3D earth model.
 const Contact = () => {
@@ -21,6 +23,8 @@ const Contact = () => {
 
   // loading is true while EmailJS is sending the message.
   const [loading, setLoading] = useState(false);
+  const earthContainerRef = useRef(null);
+  const shouldLoadEarth = useNearViewport(earthContainerRef);
 
   // Updates the correct form field when the visitor types.
   const handleChange = (e) => {
@@ -154,10 +158,15 @@ const Contact = () => {
 
       {/* Right side: 3D earth model. */}
       <motion.div
+        ref={earthContainerRef}
         variants={slideIn("right", "tween", 0.2, 1)}
         className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
       >
-        <EarthCanvas />
+        {shouldLoadEarth && (
+          <Suspense fallback={null}>
+            <EarthCanvas />
+          </Suspense>
+        )}
       </motion.div>
     </div>
   );

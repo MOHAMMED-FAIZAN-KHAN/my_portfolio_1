@@ -1,5 +1,4 @@
 import {
-  mobile,
   backend,
   creator,
   web,
@@ -15,13 +14,10 @@ import {
   git,
   figma,
   docker,
-  meta,
   ryan,
   kala,
   ioft,
-  carrent,
   jobit,
-  tripguide,
   threejs,
   airationmitra,
   restaurantimg,
@@ -83,12 +79,12 @@ const technologies = [
   {
     name: "JavaScript",
     icon: javascript,
-    score: 10,  // Change this to your proficiency level (0-100)
+    score: 40,  // Change this to your proficiency level (0-100)
   },
   {
     name: "TypeScript",
     icon: typescript,
-    score: 0,  // Change this to your proficiency level (0-100)
+    score: 10,  // Change this to your proficiency level (0-100)
   },
   {
     name: "React JS",
@@ -98,7 +94,7 @@ const technologies = [
   {
     name: "Redux Toolkit",
     icon: redux,
-    score: 0,  // Change this to your proficiency level (0-100)
+    score: 10,  // Change this to your proficiency level (0-100)
   },
   {
     name: "Tailwind CSS",
@@ -182,35 +178,6 @@ const experiences = [
   },
 ];
 
-// Testimonial cards shown in the Feedbacks section.
-// Remove this section or replace these with real feedback when you have it.
-const testimonials = [
-  {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Rick does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-  },
-  {
-    testimonial:
-      "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
-  },
-];
-
 // Project cards shown in the Works section.
 // Replace these projects with your real portfolio projects and GitHub links.
 const projects = [
@@ -220,15 +187,15 @@ const projects = [
       "flutter app platform that allows users to search, view, and manage ration distribution from various providers, providing a convenient and efficient solution for distribution needs.",
     tags: [
       {
-        name: "flutter",
+        name: "Flutter",
         color: "blue-text-gradient",
       },
       {
-        name: "firebase",
+        name: "Firebase",
         color: "green-text-gradient",
       },
       {
-        name: "java",
+        name: "Dart",
         color: "pink-text-gradient",
       },
     ],
@@ -241,43 +208,43 @@ const projects = [
       "a python application for face recognition and attendance tracking, utilizing computer vision and machine learning techniques to identify and record attendance based on facial features.",
     tags: [
       {
-        name: "python",
+        name: "Python",
         color: "blue-text-gradient",
       },
       {
-        name: "opencv",
+        name: "OpenCV",
         color: "green-text-gradient",
       },
       {
-        name: "ctkinter",
+        name: "Tkinter",
         color: "pink-text-gradient",
       },
     ],
     image: jobit,
-    source_code_link: "https://github.com/",
+    source_code_link: "https://github.com/MOHAMMED-FAIZAN-KHAN/face_detection-attendence_marking_system.git",
   },
   {
-    name: "online restaurant and food delivery system",
+    name: "social-network-friend-analyzer",
     description:
-      "A web application for ordering food from local restaurants and managing deliveries.",
+      "Social Network Friend Analyzer is a Java Spring Boot web app that visualizes a social graph and helps users explore how people connect through friendships.",
     tags: [
       {
-        name: "html",
+        name: "JavaScript",
         color: "blue-text-gradient",
       },
       {
-        name: "css",
+        name: "Java",
         color: "green-text-gradient",
       },
       {
-        name: "javascript",
+        name: "HTML",
         color: "pink-text-gradient",
       },
     ],
     image: restaurantimg,
-    source_code_link: "https://github.com/",
+    source_code_link: "https://github.com/MOHAMMED-FAIZAN-KHAN/social-network-friend-analyzer.git",
   },
 ];
 
 // Export all portfolio data so components can display it.
-export { services, technologies, experiences, testimonials, projects };
+export { services, technologies, experiences, projects };
