@@ -14,7 +14,7 @@ const StarWrapper = (Component, idName) =>
         initial='hidden'
         whileInView='show'
         viewport={{ once: true, amount: 0.25 }}
-        className={`${styles.padding} max-w-7xl mx-auto relative z-0`}
+        className={`${styles.padding} ${idName === "about" ? "about-section" : ""} max-w-7xl mx-auto relative z-0`}
       >
         {/* This invisible span makes navbar links scroll to the correct section. */}
         <span className='hash-span' id={idName}>

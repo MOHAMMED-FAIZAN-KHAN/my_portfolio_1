@@ -749,6 +749,13 @@ module.exports = {
 </details>
 
 
+## Caching
+
+The Vercel deployment caches Vite's fingerprinted assets for one year, revalidates
+HTML on each visit, and caches the larger avatar and planet model files for one day.
+This project is a static site with no dynamic API responses, so it uses Vercel's
+CDN/browser caching rather than Redis.
+
 ## <a name="more">🚀 Deploy</a>
 
 **Deploy to Vercel or Netlify**
