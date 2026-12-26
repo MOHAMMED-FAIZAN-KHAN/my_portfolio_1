@@ -11,22 +11,41 @@ const About = () => {
       <div className='about-intro-slide'>
         <div className='about-copy relative z-10'>
           <motion.div variants={textVariant()}>
-            <h1 className='text-white text-[32px] sm:text-[48px] font-black leading-tight tracking-wide'>
-              INTRODUCTION
-            </h1>
+            <p className='about-eyebrow'>A developer with purpose</p>
+            <h2 className='about-heading'>
+              <span>ABOUT</span> ME
+            </h2>
           </motion.div>
 
-          <motion.p
+          <motion.div
             variants={fadeIn("", "", 0.1, 1)}
-            className='mt-4 text-secondary text-[22px] max-w-3xl leading-[36px]'
+            className='about-panel'
           >
-            I'm a learning full stack developer with skills in c,c++,java, and
-            python, and in frontend like html, css,little javascript and flutter.
-            I'm a quick learner and collaborate easily with groups to
-            create efficient, scalable, and user-friendly solutions that helps solve
-            real-world problems.
-            Let's work together to bring your ideas to life!
-          </motion.p>
+            <p className='about-lead'>
+              I build practical, human-focused digital products that turn complex
+              ideas into clear and useful experiences.
+            </p>
+            <p className='about-description'>
+              I am a full-stack developer working across C, C++, Java, Python,
+              JavaScript, Flutter, HTML, and CSS. I enjoy learning quickly,
+              collaborating with teams, and creating scalable solutions that solve
+              real-world problems.
+            </p>
+            <div className='about-highlights' aria-label='About highlights'>
+              <div>
+                <strong>FULL</strong>
+                <span>Stack mindset</span>
+              </div>
+              <div>
+                <strong>QUICK</strong>
+                <span>To adapt</span>
+              </div>
+              <div>
+                <strong>REAL</strong>
+                <span>World solutions</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </>
