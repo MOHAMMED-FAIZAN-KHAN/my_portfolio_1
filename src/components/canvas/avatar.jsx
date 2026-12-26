@@ -31,6 +31,12 @@ const AvatarModel = () => {
 
       materials.forEach((material) => {
         if (!material) return;
+
+        if (material.name === "avaturn_body_material") {
+          material.color.setRGB(1.08, 1.055, 1.03);
+          material.needsUpdate = true;
+        }
+
         Object.values(material).forEach((value) => {
           if (value?.isTexture) {
             value.anisotropy = Math.min(8, maxAnisotropy);
