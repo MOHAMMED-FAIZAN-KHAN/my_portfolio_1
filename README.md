@@ -106,6 +106,17 @@ Replace the placeholder values with your actual EmailJS credentials. You can obt
 npm run dev
 ```
 
+### Docker
+
+Build and start the production container:
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:8080`. The container exposes a health endpoint at
+`http://localhost:8080/health`.
+
 
 
 ## <a name="snippets">🕸️ Snippets</a>
