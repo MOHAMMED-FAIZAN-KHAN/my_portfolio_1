@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   OrbitControls,
   useGLTF,
@@ -14,6 +14,32 @@ const trackedBoneNames = ["Head", "Neck", "Spine2", "LeftEye", "RightEye", "EyeL
 const AvatarModel = () => {
   // This must match the exact model file inside public/avatar.
   const avatar = useGLTF("/avatar/model.glb");
+  const { gl } = useThree();
+
+  useEffect(() => {
+    const maxAnisotropy = gl.capabilities.getMaxAnisotropy();
+
+    avatar.scene.traverse((object) => {
+      if (!object.isMesh) return;
+
+      object.castShadow = true;
+      object.receiveShadow = true;
+
+      const materials = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
+
+      materials.forEach((material) => {
+        if (!material) return;
+        Object.values(material).forEach((value) => {
+          if (value?.isTexture) {
+            value.anisotropy = Math.min(8, maxAnisotropy);
+            value.needsUpdate = true;
+          }
+        });
+      });
+    });
+  }, [avatar.scene, gl]);
 
   // groupRef controls the whole avatar position/rotation.
   const groupRef = useRef();
@@ -211,11 +237,25 @@ const AvatarModel = () => {
 };
 
 const AvatarCanvas = () => {
+  const [quality, setQuality] = React.useState(() => {
+    if (typeof window === "undefined") return { dpr: [1, 1.5], shadows: false };
+
+    const lowPower =
+      window.matchMedia("(max-width: 767px)").matches ||
+      Number(navigator.deviceMemory || 8) <= 4 ||
+      Number(navigator.hardwareConcurrency || 8) <= 4;
+
+    return {
+      dpr: lowPower ? [1, 1.25] : [1, 1.75],
+      shadows: !lowPower,
+    };
+  });
+
   return (
     <Canvas
-      shadows={false}
+      shadows={quality.shadows}
       camera={{ position: [0, 1, 3.5], fov: 45 }}
-      dpr={[1, 1.5]}
+      dpr={quality.dpr}
       gl={{
         preserveDrawingBuffer: false,
         alpha: true,
@@ -223,22 +263,35 @@ const AvatarCanvas = () => {
         powerPreference: "high-performance",
       }}
       style={{ width: '100%', height: '100%' }}
+      onCreated={({ gl }) => {
+        gl.outputColorSpace = THREE.SRGBColorSpace;
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.04;
+      }}
     >
       
       {/* Ambient Light */}
-      <ambientLight intensity={1.5} />
+      <ambientLight intensity={1.2} />
 
       {/* Main Purple Light */}
       <directionalLight
-        position={[2, 5, 2]}
-        intensity={2}
-        color="#915EFF"
+        position={[3, 5, 4]}
+        intensity={2.1}
+        color="#b69cff"
+        castShadow={quality.shadows}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-bias={-0.0002}
+        shadow-radius={2}
       />
+
+      <hemisphereLight intensity={0.35} color="#dce9ff" groundColor="#17131f" />
 
       {/* Soft Front Light */}
       <pointLight
         position={[-2, 2, 2]}
-        intensity={1.5}
+        intensity={1.15}
+        color="#ffffff"
       />
 
       {/* Back Light */}
