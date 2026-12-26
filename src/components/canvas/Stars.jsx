@@ -53,6 +53,7 @@ const Stars = ({ color, count, size }) => {
   // useFrame runs on every animation frame.
   // These two lines slowly rotate the star field.
   useFrame((state, delta) => {
+    if (!ref.current) return;
     if (state.clock.elapsedTime - lastFrame.current < 1 / 30) return;
     lastFrame.current = state.clock.elapsedTime;
     ref.current.rotation.x -= delta / 10;
@@ -84,7 +85,7 @@ const StarsCanvas = ({
 }) => {
   const canvasContainerRef = useRef(null);
   const shouldLoadCanvas = useNearViewport(canvasContainerRef);
-  const [renderSettings, setRenderSettings] = useEffectSetting(count);
+  const renderSettings = useEffectSetting(count);
 
   return (
     // z-[-1] pushes the stars behind the contact form.
