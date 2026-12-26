@@ -32,6 +32,17 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!toggle) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setToggle(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [toggle]);
+
   return (
     <nav
       className={`${
@@ -81,9 +92,21 @@ const Navbar = () => {
             alt='menu'
             className='w-[28px] h-[28px] object-contain'
             onClick={() => setToggle(!toggle)}
+            role='button'
+            tabIndex={0}
+            aria-expanded={toggle}
+            aria-controls='mobile-navigation'
+            aria-label={toggle ? "Close navigation menu" : "Open navigation menu"}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setToggle((current) => !current);
+              }
+            }}
           />
 
           <div
+            id='mobile-navigation'
             className={`${
               !toggle ? "hidden" : "flex"
             } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}

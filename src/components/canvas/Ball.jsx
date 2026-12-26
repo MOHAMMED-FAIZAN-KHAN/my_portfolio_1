@@ -121,9 +121,10 @@ const SkillCard = ({ icon, name, score, level, desc, index }) => {
   const hoverRef    = useRef(false);
   const uid         = `skill_${index}`;
 
-  const levelColor = level === "EXPERT"
-    ? "#ff2200" : level === "ADVANCED"
-    ? "#ff4500" : "#ff6a00";
+  const resolvedLevel = level || (score >= 70 ? "EXPERT" : score >= 40 ? "ADVANCED" : "LEARNING");
+  const levelColor = resolvedLevel === "EXPERT"
+    ? "#ff2200" : resolvedLevel === "ADVANCED"
+    ? "#ff4500" : "#ff9a32";
 
   const animateTo = useCallback((target) => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -147,9 +148,26 @@ const SkillCard = ({ icon, name, score, level, desc, index }) => {
     setTimeout(() => { if (hoverRef.current) animateTo(score); }, 650);
   };
 
-  const handleLeave = () => {
+  const handleLeave = (event) => {
     hoverRef.current = false;
+    rafRef.current && cancelAnimationFrame(rafRef.current);
+    event.currentTarget.style.setProperty("--tilt-x", "1deg");
+    event.currentTarget.style.setProperty("--tilt-y", "-2deg");
+    event.currentTarget.style.setProperty("--pointer-x", "50%");
+    event.currentTarget.style.setProperty("--pointer-y", "20%");
     animateTo(score);
+  };
+
+  const handleMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width));
+    const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height));
+    const rotateY = ((x / rect.width) - 0.5) * 8;
+    const rotateX = ((0.5 - y / rect.height) * 7);
+    event.currentTarget.style.setProperty("--pointer-x", `${(x / rect.width) * 100}%`);
+    event.currentTarget.style.setProperty("--pointer-y", `${(y / rect.height) * 100}%`);
+    event.currentTarget.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
   };
 
   useEffect(() => () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); }, []);
@@ -158,107 +176,38 @@ const SkillCard = ({ icon, name, score, level, desc, index }) => {
     <div
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
-      style={{
-        background: "linear-gradient(160deg, #111 0%, #0d0d0d 100%)",
-        border: "1px solid #1c1c1c",
-        borderRadius: "16px",
-        padding: "24px 16px 20px",
-        cursor: "pointer",
-        position: "relative",
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        transition: "transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease",
-      }}
+      onMouseMove={handleMove}
       className="racing-card"
     >
-      {/* Top-left corner accent */}
-      <div style={{
-        position: "absolute", top: 0, left: 0,
-        width: 38, height: 38,
-        borderTop: "2px solid rgba(255,69,0,0.5)",
-        borderLeft: "2px solid rgba(255,69,0,0.5)",
-        borderRadius: "14px 0 0 0",
-        pointerEvents: "none",
-      }} />
+      <div className="skill-card-corner skill-card-corner-top" aria-hidden="true" />
+      <div className="skill-card-corner skill-card-corner-bottom" aria-hidden="true" />
+      <div className="skill-card-status" aria-hidden="true"><span />SYSTEM READY</div>
 
-      {/* Bottom-right corner accent */}
-      <div style={{
-        position: "absolute", bottom: 0, right: 0,
-        width: 28, height: 28,
-        borderBottom: "2px solid rgba(255,69,0,0.25)",
-        borderRight: "2px solid rgba(255,69,0,0.25)",
-        borderRadius: "0 0 14px 0",
-        pointerEvents: "none",
-      }} />
-
-      {/* Tech icon */}
-      <div style={{
-        width: 70, height: 70,
-        borderRadius: "50%",
-        border: "2px solid #1e1e1e",
-        background: "radial-gradient(circle at 40% 35%, #1a1a1a, #0d0d0d)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        marginBottom: 16,
-        boxShadow: "0 0 0 rgba(255,69,0,0)",
-        transition: "border-color 0.3s, box-shadow 0.3s",
-      }}>
+      <div className="skill-card-icon-wrap">
         <img
           src={icon}
           alt={name}
-          style={{
-            width: 38, height: 38,
-            objectFit: "contain",
-            filter: "drop-shadow(0 0 4px rgba(255,80,0,0.25))",
-            transition: "transform 0.3s, filter 0.3s",
-          }}
           onError={e => { e.currentTarget.style.display = "none"; }}
         />
       </div>
 
-      {/* Tech name */}
-      <div style={{
-        fontFamily: "'Orbitron', sans-serif",
-        fontSize: 13, fontWeight: 700,
-        color: "#fff", letterSpacing: 2,
-        textAlign: "center", marginBottom: 18,
-      }}>
+      <div className="skill-card-name">
         {name}
       </div>
 
-      {/* Speedometer */}
-      <div style={{ width: 160, height: 90, margin: "0 auto 12px" }}>
+      <div className="skill-card-speedometer">
         <SpeedometerSVG score={liveScore} uid={`${uid}_${liveScore}`} />
       </div>
 
-      {/* Score */}
-      <div style={{ textAlign: "center", marginBottom: 14 }}>
-        <span style={{
-          fontFamily: "'Orbitron', sans-serif",
-          fontSize: 32, fontWeight: 900, color: "#fff", lineHeight: 1,
-        }}>
-          {liveScore}
-        </span>
-        <span style={{ fontSize: 13, color: "#444" }}> /100</span>
+      <div className="skill-card-score">
+        <strong>{liveScore}</strong>
+        <span>/100</span>
       </div>
 
-      {/* Level badge */}
-      <div style={{
-        display: "flex", alignItems: "center", justifyContent: "center",
-        gap: 7, borderTop: "1px solid #1a1a1a",
-        paddingTop: 13, width: "100%",
-      }}>
-        <span style={{ fontFamily: "'Orbitron', sans-serif", fontSize: 11, color: "#ff4500" }}>&lt;/&gt;</span>
-        <span style={{
-          fontFamily: "'Orbitron', sans-serif", fontSize: 10,
-          fontWeight: 700, letterSpacing: 2,
-          color: levelColor,
-          textShadow: `0 0 10px ${levelColor}60`,
-        }}>
-          {level}
-        </span>
-        <span style={{ color: "#2a2a2a", fontSize: 11, letterSpacing: 1 }}>////</span>
+      <div className="skill-card-level" style={{ "--level-color": levelColor }}>
+        <span>&lt;/&gt;</span>
+        <strong>{resolvedLevel}</strong>
+        <i aria-hidden="true">////</i>
       </div>
 
       {/* Description */}
@@ -422,7 +371,7 @@ export const SkillsSection = ({ skills = DEFAULT_SKILLS }) => {
    Wraps into a single card with sensible defaults.
    You can delete this if you switch fully to SkillsSection.
 */
-const BallCanvas = ({ icon, name = "SKILL", score = 75, level = "ADVANCED", desc = "" }) => {
+const BallCanvas = ({ icon, name = "SKILL", score = 75, level, desc = "", index = 0 }) => {
   return (
     <>
       <link
@@ -436,7 +385,7 @@ const BallCanvas = ({ icon, name = "SKILL", score = 75, level = "ADVANCED", desc
           box-shadow: 0 0 35px rgba(255,60,0,0.18), 0 22px 44px rgba(0,0,0,0.55) !important;
         }
       `}</style>
-      <SkillCard icon={icon} name={name} score={score} level={level} desc={desc} index={0} />
+      <SkillCard icon={icon} name={name} score={score} level={level} desc={desc} index={index} />
     </>
   );
 };

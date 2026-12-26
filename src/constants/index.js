@@ -1,7 +1,4 @@
 import {
-  backend,
-  creator,
-  web,
   javascript,
   typescript,
   html,
@@ -17,9 +14,9 @@ import {
   ryan,
   kala,
   ioft,
-  jobit,
   threejs,
   airationmitra,
+  jobit,
   restaurantimg,
 } from "../assets";
 
@@ -37,27 +34,6 @@ export const navLinks = [
   {
     id: "contact",
     title: "Contact",
-  },
-];
-
-// Service cards shown in the About section.
-// Edit these titles/icons to show your main skills or services.
-const services = [
-  {
-    title: "Web Developer",
-    icon: web,
-  },
-  {
-    title: "React Learner",
-    icon: creator,
-  },
-  {
-    title: "Backend Developer",
-    icon: backend,
-  },
-  {
-    title: "vibe coder",
-    icon: creator,
   },
 ];
 
@@ -183,6 +159,7 @@ const experiences = [
 const projects = [
   {
     name: "AI RATION MITRA ",
+    category: "Mobile",
     description:
       "flutter app platform that allows users to search, view, and manage ration distribution from various providers, providing a convenient and efficient solution for distribution needs.",
     tags: [
@@ -204,6 +181,7 @@ const projects = [
   },
   {
     name: "face recognition and attendance system",
+    category: "AI/ML",
     description:
       "a python application for face recognition and attendance tracking, utilizing computer vision and machine learning techniques to identify and record attendance based on facial features.",
     tags: [
@@ -225,6 +203,7 @@ const projects = [
   },
   {
     name: "social-network-friend-analyzer",
+    category: "Full-Stack",
     description:
       "Social Network Friend Analyzer is a Java Spring Boot web app that visualizes a social graph and helps users explore how people connect through friendships.",
     tags: [
@@ -247,4 +226,4 @@ const projects = [
 ];
 
 // Export all portfolio data so components can display it.
-export { services, technologies, experiences, projects };
+export { technologies, experiences, projects };

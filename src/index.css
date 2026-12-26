@@ -4,19 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-#scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  width: 100%;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left center;
-  background: linear-gradient(90deg, #11998e, #38ef7d);
-  pointer-events: none;
-}
-
 .scroll-hero {
   background:
     radial-gradient(ellipse at 75% 38%, rgba(51, 125, 77, 0.12), transparent 38%),
@@ -84,6 +71,69 @@
     100% 100%;
 }
 
+.education-skills-background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 12%, rgba(41, 91, 116, 0.28), transparent 34%),
+    radial-gradient(ellipse at 18% 44%, rgba(24, 69, 70, 0.22), transparent 30%),
+    radial-gradient(ellipse at 76% 78%, rgba(127, 55, 31, 0.12), transparent 28%),
+    linear-gradient(135deg, #02050d 0%, #07111d 48%, #040713 76%, #02040a 100%);
+}
+
+.education-skills-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.education-skills-stars canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.education-skills-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 9%, rgba(255, 255, 255, 0.82) 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 67% 14%, rgba(255, 255, 255, 0.66) 99%, transparent 100%),
+    radial-gradient(1px 1px at 35% 31%, rgba(230, 255, 239, 0.74) 99%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 82% 43%, rgba(255, 255, 255, 0.62) 99%, transparent 100%),
+    radial-gradient(1px 1px at 18% 63%, rgba(255, 255, 255, 0.68) 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 73% 79%, rgba(238, 255, 243, 0.58) 99%, transparent 100%),
+    radial-gradient(1px 1px at 48% 92%, rgba(255, 255, 255, 0.72) 99%, transparent 100%);
+  background-repeat: repeat;
+  background-size: 340px 310px, 410px 370px, 270px 290px, 480px 420px, 360px 390px, 520px 460px, 300px 330px;
+  opacity: 0.42;
+  filter: drop-shadow(0 0 3px rgba(158, 210, 255, 0.15));
+}
+
+.education-skills-background > section {
+  position: relative;
+  z-index: 1;
+}
+
+.education-skills-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(1, 4, 10, 0.82), transparent 18%, transparent 82%, rgba(1, 4, 10, 0.82)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.34));
+  box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.46);
+}
+
 .hero-scene {
   position: absolute;
   inset: 0;
@@ -137,6 +187,63 @@
   }
 }
 
+.hero-social-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.hero-social-link {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 204, 68, 0.42);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.12), transparent 28%),
+    linear-gradient(145deg, rgba(13, 24, 24, 0.92), rgba(3, 8, 12, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px rgba(0, 0, 0, 0.38),
+    0 0 18px rgba(0, 204, 68, 0.08);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.hero-social-link svg {
+  width: 24px;
+  height: 24px;
+  fill: #e8f4ed;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+  transition: fill 220ms ease, transform 220ms ease;
+}
+
+.hero-social-link:hover,
+.hero-social-link:focus-visible {
+  transform: translateY(-5px) scale(1.06);
+  border-color: rgba(0, 230, 79, 0.86);
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.16), transparent 30%),
+    linear-gradient(145deg, rgba(18, 48, 35, 0.98), rgba(4, 12, 10, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 14px 28px rgba(0, 0, 0, 0.46),
+    0 0 24px rgba(0, 204, 68, 0.28);
+  outline: none;
+}
+
+.hero-social-link:hover svg,
+.hero-social-link:focus-visible svg {
+  fill: #64f29a;
+  transform: scale(1.06);
+}
+
 .story-avatar {
   position: fixed;
   top: 0;
@@ -153,6 +260,36 @@
 
 .about-section {
   padding-top: 0 !important;
+}
+
+.education-section {
+  padding-bottom: 0 !important;
+  margin-bottom: -24px;
+}
+
+.education-section > .hash-span {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0;
+}
+
+.skills-section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: -24px;
+}
+
+.work-section {
+  padding: 0 !important;
+  margin-top: -24px;
+  max-width: none;
+  width: 100vw;
+}
+
+.work-section > .hash-span {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0;
 }
 
 .about-intro-slide {
@@ -190,6 +327,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[id] {
+  scroll-margin-top: 72px;
 }
 
 .hash-span {
@@ -384,9 +534,11 @@ html {
 
 .skills-overview-section {
   position: relative;
-  padding: 36px 0 24px;
+  margin-top: -24px;
+  padding: 52px 0 56px;
   overflow: hidden;
 }
+
 
 .skills-overview-section::before,
 .skills-overview-section::after {
@@ -438,11 +590,68 @@ html {
   line-height: 0.95;
   letter-spacing: 0;
   font-style: italic;
-  text-shadow: 0 0 28px rgba(255, 77, 0, 0.18);
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.78),
+    0 12px 34px rgba(0, 0, 0, 0.72),
+    0 0 30px rgba(255, 77, 0, 0.14);
 }
 
 .skills-overview-header h2 span {
   color: #ff3d16;
+}
+
+.education-section h2 {
+  text-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.72),
+    0 14px 38px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(83, 174, 204, 0.12);
+}
+
+.education-section .vertical-timeline::before {
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(87, 177, 203, 0.95) 18%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(87, 177, 203, 0.72) 82%,
+    rgba(255, 255, 255, 0.18)
+  );
+  box-shadow:
+    0 0 12px rgba(99, 193, 223, 0.48),
+    0 0 34px rgba(99, 193, 223, 0.16);
+}
+
+.education-section .vertical-timeline-element-content {
+  background:
+    linear-gradient(135deg, rgba(20, 32, 48, 0.96), rgba(8, 14, 26, 0.94)) !important;
+  border: 1px solid rgba(143, 205, 224, 0.16);
+  border-radius: 14px !important;
+  box-shadow:
+    18px 20px 44px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 24px rgba(69, 149, 178, 0.08) !important;
+  backdrop-filter: blur(14px);
+  transform: translateZ(0);
+}
+
+.education-section .vertical-timeline-element-content-arrow {
+  border-right-color: rgba(11, 18, 31, 0.96) !important;
+  filter: drop-shadow(-4px 2px 6px rgba(0, 0, 0, 0.32));
+}
+
+.education-section .vertical-timeline-element-icon {
+  border: 3px solid rgba(194, 226, 236, 0.42) !important;
+  box-shadow:
+    0 0 0 5px rgba(92, 166, 192, 0.08),
+    0 12px 28px rgba(0, 0, 0, 0.62),
+    0 0 22px rgba(111, 196, 222, 0.22) !important;
+}
+
+.education-section .vertical-timeline-element-date {
+  color: #c7dbe6 !important;
+  font-weight: 700;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.88);
 }
 
 .skills-dashboard-grid {
@@ -454,6 +663,7 @@ html {
   width: min(100%, 1380px);
   margin: 0 auto;
   padding: 0 clamp(16px, 4vw, 56px);
+  perspective: 1400px;
 }
 
 .skill-dashboard-card {
@@ -760,6 +970,18 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .hero-scene::before {
     animation: none;
   }
@@ -818,6 +1040,21 @@ html {
 }
 
 @media (max-width: 640px) {
+  .hero-social-links {
+    gap: 11px;
+    margin-top: 22px;
+  }
+
+  .hero-social-link {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero-social-link svg {
+    width: 21px;
+    height: 21px;
+  }
+
   .hero-scene::after {
     background:
       linear-gradient(90deg, rgba(3, 6, 17, 0.7) 0%, rgba(3, 6, 17, 0.48) 44%, transparent 100%),
@@ -860,10 +1097,320 @@ html {
   margin-left: calc(50% - 50vw);
 }
 
+.skill-card-wrapper,
+.skill-card-canvas {
+  width: 260px;
+  height: 360px;
+}
+
+.skill-card-wrapper {
+  position: relative;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  animation: skillCardEnter 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--card-index) * 70ms + 120ms);
+}
+
+.skill-card-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -18px;
+  height: 28px;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  filter: blur(12px);
+  transform: scaleX(0.82);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.skill-card-wrapper:hover::after {
+  opacity: 0.9;
+  transform: translateY(7px) scaleX(1);
+}
+
+.skill-card-canvas {
+  display: block;
+}
+
+.skill-card-wrapper .racing-card {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 18px 16px 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 96, 25, 0.14), transparent 31%),
+    linear-gradient(145deg, rgba(20, 23, 29, 0.98), rgba(7, 9, 13, 0.98)) !important;
+  border: 1px solid rgba(255, 106, 43, 0.34) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 24px 42px rgba(0, 0, 0, 0.52),
+    0 10px 18px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.25),
+    0 0 22px rgba(255, 69, 0, 0.08) !important;
+  --tilt-x: 1deg;
+  --tilt-y: -2deg;
+  --pointer-x: 50%;
+  --pointer-y: 20%;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transform-style: preserve-3d;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.skill-card-wrapper .racing-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, 0.13), transparent 18%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.07), transparent 20%, transparent 72%, rgba(255, 98, 35, 0.055)),
+    repeating-linear-gradient(135deg, transparent 0 12px, rgba(255, 255, 255, 0.018) 13px 14px);
+}
+
+.skill-card-wrapper .racing-card::after {
+  content: "";
+  position: absolute;
+  left: -45%;
+  top: -20%;
+  width: 34%;
+  height: 140%;
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  opacity: 0;
+  transition: left 700ms ease, opacity 260ms ease;
+}
+
+.skill-card-wrapper .racing-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.skill-card-wrapper .racing-card:hover {
+  border-color: rgba(255, 126, 66, 0.72) !important;
+  box-shadow:
+    0 34px 52px rgba(0, 0, 0, 0.62),
+    0 16px 22px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 34px rgba(255, 69, 0, 0.22) !important;
+  transform: perspective(900px) translateY(-10px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.018) translateZ(16px);
+}
+
+.skill-card-wrapper .racing-card:hover::after {
+  left: 112%;
+  opacity: 1;
+}
+
+.skill-card-wrapper .racing-card:hover img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 9px rgba(255, 80, 0, 0.48)) !important;
+}
+
+.skill-card-corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.skill-card-corner-top {
+  top: 0;
+  left: 0;
+  border-top: 2px solid rgba(255, 125, 59, 0.78);
+  border-left: 2px solid rgba(255, 125, 59, 0.78);
+  border-radius: 18px 0 0;
+  clip-path: polygon(0 0, 100% 0, 78% 8%, 8% 78%, 0 100%);
+}
+
+.skill-card-corner-bottom {
+  right: 0;
+  bottom: 0;
+  border-right: 2px solid rgba(255, 125, 59, 0.48);
+  border-bottom: 2px solid rgba(255, 125, 59, 0.48);
+  border-radius: 0 0 18px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 22% 92%, 92% 22%);
+}
+
+.skill-card-status {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+  color: rgba(255, 255, 255, 0.38);
+  font-family: "Orbitron", sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.skill-card-status span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #65ef9b;
+  box-shadow: 0 0 9px rgba(101, 239, 155, 0.95);
+  animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+.skill-card-icon-wrap {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  display: grid;
+  place-items: center;
+  margin: 2px 0 7px;
+  border: 1px solid rgba(255, 135, 72, 0.32);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 28%, rgba(255, 255, 255, 0.12), transparent 24%),
+    radial-gradient(circle, rgba(255, 91, 24, 0.14), transparent 58%),
+    linear-gradient(145deg, #1b2028, #090b10);
+  box-shadow:
+    0 12px 18px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(255, 79, 15, 0.1);
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  transform: translateZ(24px);
+}
+
+.skill-card-icon-wrap img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.52));
+  transition: transform 260ms ease, filter 260ms ease;
+}
+
+.skill-card-name {
+  min-height: 19px;
+  max-width: 100%;
+  color: #f8fafc;
+  font-family: "Orbitron", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 1.7px;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  overflow-wrap: anywhere;
+  transform: translateZ(14px);
+}
+
+.skill-card-speedometer {
+  width: 150px;
+  height: 84px;
+  margin: 2px auto -2px;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+  transform: translateZ(18px);
+}
+
+.skill-card-score {
+  height: 34px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  margin-top: -2px;
+  transform: translateZ(16px);
+}
+
+.skill-card-score strong {
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.16);
+}
+
+.skill-card-score span {
+  color: rgba(255, 255, 255, 0.38);
+  font-family: "Rajdhani", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.skill-card-level {
+  width: 100%;
+  min-height: 32px;
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  padding: 6px 8px 5px;
+  border-top: 1px solid rgba(255, 122, 62, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+  background: linear-gradient(90deg, transparent, rgba(255, 75, 20, 0.06), transparent);
+  transform: translateZ(12px);
+}
+
+.skill-card-level > span,
+.skill-card-level i {
+  color: var(--level-color);
+  font-family: "Orbitron", sans-serif;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 0 9px color-mix(in srgb, var(--level-color) 60%, transparent);
+}
+
+.skill-card-level strong {
+  color: var(--level-color);
+  font-family: "Orbitron", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-align: center;
+}
+
+@keyframes skillCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+
 .work-intro {
   width: min(100%, 1280px);
-  margin: 0 auto 34px;
-  padding: 0 clamp(24px, 6vw, 88px);
+  min-height: 220px;
+  margin: 0 auto;
+  padding: 56px clamp(24px, 6vw, 88px) 48px;
+  display: flex;
+  align-items: center;
 }
 
 .work-intro-copy {
@@ -883,6 +1430,111 @@ html {
   background:
     radial-gradient(ellipse at 68% 46%, rgba(80, 57, 145, 0.2), transparent 48%),
     #050816;
+}
+
+.work-showcase-heading {
+  position: absolute;
+  top: clamp(88px, 12vh, 132px);
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  margin: 0;
+  color: #fff;
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.work-controls {
+  position: absolute;
+  top: clamp(154px, 19vh, 188px);
+  left: clamp(32px, 7vw, 108px);
+  right: clamp(32px, 7vw, 108px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.work-filter-list,
+.work-sort-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.work-filter-button,
+.work-sort select,
+.work-search input,
+.work-empty-state button {
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(10, 12, 30, 0.78);
+  color: rgba(255, 255, 255, 0.82);
+  font: inherit;
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.work-filter-button {
+  padding: 8px 13px;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.work-filter-button:hover,
+.work-filter-button:focus-visible,
+.work-filter-button.active {
+  border-color: #915eff;
+  background: rgba(145, 94, 255, 0.22);
+  color: #fff;
+  outline: none;
+}
+
+.work-search input,
+.work-sort select {
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+}
+
+.work-search input {
+  width: 160px;
+}
+
+.work-search input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.work-sort select {
+  cursor: pointer;
+}
+
+.work-empty-state {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+  background: #050816;
+}
+
+.work-empty-state p {
+  color: #aaa6c3;
+}
+
+.work-empty-state button {
+  padding: 8px 16px;
+  cursor: pointer;
 }
 
 .work-track {
@@ -1136,6 +1788,49 @@ html {
   .work-intro {
     margin-bottom: 24px;
     padding-inline: 24px;
+  }
+
+  .work-showcase-heading {
+    top: 76px;
+    width: calc(100% - 48px);
+    white-space: normal;
+  }
+
+  .work-controls {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    z-index: 30;
+    margin: 124px 16px 16px;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .work-filter-list {
+    padding-bottom: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .work-filter-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-filter-button {
+    flex: 0 0 auto;
+  }
+
+  .work-sort-tools {
+    width: 100%;
+  }
+
+  .work-search {
+    flex: 1;
+  }
+
+  .work-search input {
+    width: 100%;
   }
 
   .work-intro-copy {

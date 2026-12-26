@@ -7,24 +7,13 @@ gsap.registerPlugin(ScrollTrigger);
 const useScrollStory = () => {
   useLayoutEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let resizeTimer;
 
     const context = gsap.context(() => {
       const desktop = window.matchMedia("(min-width: 768px)").matches;
       gsap.set(".story-avatar", { autoAlpha: 1 });
 
       const heroStory = document.querySelector(".hero-about-story");
-      if (!reducedMotion.matches) {
-        gsap.to("#scroll-progress", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: document.body,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-          },
-        });
-      }
 
       if (heroStory && !reducedMotion.matches) {
         gsap.set(".about-copy", { autoAlpha: 0, y: desktop ? 45 : 28 });
@@ -110,11 +99,11 @@ const useScrollStory = () => {
           .timeline({
             scrollTrigger: {
               trigger: experienceSection,
-              start: "top top",
-              end: desktop ? "+=120%" : "+=50%",
+              start: "top 85%",
+              end: "top 25%",
               scrub: 1,
-              pin: desktop,
-              anticipatePin: 1,
+              pin: false,
+              anticipatePin: false,
             },
           })
           .fromTo(
@@ -134,7 +123,19 @@ const useScrollStory = () => {
       ScrollTrigger.refresh();
     });
 
-    return () => context.revert();
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh(true);
+      }, 120);
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.clearTimeout(resizeTimer);
+      context.revert();
+    };
   }, []);
 };
 

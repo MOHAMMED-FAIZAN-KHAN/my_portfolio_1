@@ -213,9 +213,15 @@ const AvatarModel = () => {
 const AvatarCanvas = () => {
   return (
     <Canvas
-      shadows
+      shadows={false}
       camera={{ position: [0, 1, 3.5], fov: 45 }}
-      gl={{ preserveDrawingBuffer: true, alpha: true }}
+      dpr={[1, 1.5]}
+      gl={{
+        preserveDrawingBuffer: false,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      }}
       style={{ width: '100%', height: '100%' }}
     >
       

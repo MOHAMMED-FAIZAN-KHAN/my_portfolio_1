@@ -1,4 +1,4 @@
-import { useState, useRef, Suspense } from "react";
+import { useEffect, useState, useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import * as random from "maath/random/dist/maath-random.esm";
@@ -40,17 +40,41 @@ const Stars = ({ color, count, size }) => {
 const StarsCanvas = ({
   color = "#f272c8",
   className = "w-full h-auto absolute inset-0 z-[-1]",
-  count = 1667,
+  count = 900,
   size = 0.002,
 }) => {
   const canvasContainerRef = useRef(null);
   const shouldLoadCanvas = useNearViewport(canvasContainerRef);
+  const [reduceEffects, setReduceEffects] = useState(false);
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const lowMemory = Number(navigator.deviceMemory || 8) <= 4;
+    const lowCpu = Number(navigator.hardwareConcurrency || 8) <= 4;
+
+    const updatePreference = () =>
+      setReduceEffects(mobile.matches || reducedMotion.matches || lowMemory || lowCpu);
+
+    updatePreference();
+    mobile.addEventListener("change", updatePreference);
+    reducedMotion.addEventListener("change", updatePreference);
+
+    return () => {
+      mobile.removeEventListener("change", updatePreference);
+      reducedMotion.removeEventListener("change", updatePreference);
+    };
+  }, []);
 
   return (
     // z-[-1] pushes the stars behind the contact form.
     <div ref={canvasContainerRef} className={className}>
-      {shouldLoadCanvas && (
-        <Canvas camera={{ position: [0, 0, 1] }}>
+      {shouldLoadCanvas && !reduceEffects && (
+        <Canvas
+          camera={{ position: [0, 0, 1] }}
+          dpr={[1, 1.25]}
+          gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+        >
           <Suspense fallback={null}>
             <Stars color={color} count={count} size={size} />
           </Suspense>

@@ -15,8 +15,8 @@ const Tech = () => {
 
       <div className='skills-dashboard-grid'>
         {/* Create one skill card for each technology from constants/index.js. */}
-        {technologies.map((technology) => (
-          <SkillCard key={technology.name} technology={technology} />
+        {technologies.map((technology, index) => (
+          <SkillCard key={technology.name} technology={technology} index={index} />
         ))}
       </div>
     </section>
