@@ -33,7 +33,7 @@ const AvatarModel = () => {
         if (!material) return;
 
         if (material.name === "avaturn_body_material") {
-          material.color.setRGB(1.18, 1.16, 1.14);
+          material.color.setRGB(1, 250 / 255, 245 / 255, THREE.SRGBColorSpace);
           material.needsUpdate = true;
         }
 
